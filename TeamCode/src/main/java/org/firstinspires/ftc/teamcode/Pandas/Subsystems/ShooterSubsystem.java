@@ -13,10 +13,10 @@ public class ShooterSubsystem extends SubsystemBase {
 
     public ShooterSubsystem (HardwareMap hwMap) {
         flywheel = new MotorEx(hwMap, Constants.Hardware.FLYWHEEL);
-        hoodSwaper = new ServoEx(hwMap, Constants.Hardware.HOOD_SWAPER, Constants.Shooter.MIN_ANGLE, Constants.Shooter.MAX_ANGLE);
+        hoodSwaper = new ServoEx(hwMap, Constants.Hardware.HOOD_SWAPER, Constants.Shooter.MIN_HOOD_ANGLE, Constants.Shooter.MAX_HOOD_ANGLE);
         //flywheel
         flywheel.setZeroPowerBehavior(Constants.Shooter.DEFAULT_BEHAVIOR);
-        flywheel.setInverted(Constants.Shooter.IS_INVERTED);
+        flywheel.setInverted(Constants.Shooter.FLYWHEEL_REVERSED);
     }
 
     public void setHoodPos(double angle) {
@@ -27,7 +27,7 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public double getVelocity() {
-        return flywheel.getCorrectedVelocity();
+        return -flywheel.getCorrectedVelocity();
     }
 
     public void setSpeed(double speed) {

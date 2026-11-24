@@ -22,7 +22,7 @@ public class RevToVelocityCommand extends CommandBase {
     @Override
     public void initialize() {
         super.initialize();
-        flywheelPID.setTolerance(Constants.Shooter.SHOOTER_TOLERANCE);
+        flywheelPID.setTolerance(Constants.Shooter.FLYWHEEL_VELOCITY_TOLERANCE);
         flywheelPID.setSetPoint(targetVeolcity);
     }
 
@@ -40,6 +40,6 @@ public class RevToVelocityCommand extends CommandBase {
 
     @Override
     public boolean isFinished() {
-        return flywheelPID.atSetPoint();
+        return false;//flywheelPID.atSetPoint();
     }
 }

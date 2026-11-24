@@ -17,13 +17,13 @@ public class ShooterDefaultCommand extends CommandBase {
     public void initialize() {
         super.initialize();
         shooter.stopFlywheel();
-        //shooter.setHoodPos(servoAngle);
+        shooter.setHoodPos(servoAngle);
     }
 
     @Override
     public void execute() {
         super.execute();
         shooter.stopFlywheel();
-//        shooter.setHoodPos(servoAngle);
+      shooter.setHoodPos(servoAngle);
     }
 }
