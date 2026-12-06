@@ -14,7 +14,7 @@ public class Oi {
 
     //driver
     public double[] driveValues() {
-        return new double[] {operator.getLeftY(), operator.getLeftX(), operator.getRightX(), operator.getRightY()};
+        return new double[] {driver.getLeftY(), driver.getLeftX(), driver.getRightX(), driver.getRightY()};
     }
 
     public GamepadButton revShooter() {
@@ -23,5 +23,14 @@ public class Oi {
 
     public GamepadButton openShooter() {
         return new GamepadButton(operator, GamepadKeys.Button.RIGHT_BUMPER);
+    }
+
+    //operator
+    public GamepadButton intakeIn() {
+        return new GamepadButton(operator, GamepadKeys.Button.A);
+    }
+
+    public GamepadButton intakeOut() {
+        return new GamepadButton(operator, GamepadKeys.Button.B);
     }
 }

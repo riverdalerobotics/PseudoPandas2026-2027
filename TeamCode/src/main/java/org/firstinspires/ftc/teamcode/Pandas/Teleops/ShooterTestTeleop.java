@@ -16,7 +16,7 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.Pandas.Commands.ShooterCommands.RevToVelocityCommand;
 import org.firstinspires.ftc.teamcode.Pandas.Commands.ShooterCommands.ShooterDefaultCommand;
-import org.firstinspires.ftc.teamcode.Pandas.Constants;
+import org.firstinspires.ftc.teamcode.Pandas.RobotConstants;
 import org.firstinspires.ftc.teamcode.Pandas.Oi;
 import org.firstinspires.ftc.teamcode.Pandas.Subsystems.ShooterSubsystem;
 
@@ -45,7 +45,7 @@ public class ShooterTestTeleop extends CommandOpMode {
 
         // Bind Panels to the classes used by this running OpMode.
         bindPanelsClass(ShooterTestTeleop.class);
-        bindPanelsClass(Constants.Control.class);
+        bindPanelsClass(RobotConstants.Control.class);
 
         Plugin.INSTANCE.setInitialAFieldsMap(
                 Plugin.INSTANCE.getAllFieldsMap());
@@ -56,9 +56,9 @@ public class ShooterTestTeleop extends CommandOpMode {
                 Plugin.INSTANCE.getAllFieldsMap());
 
 //      Hardware
-        flywheel = new MotorEx(hardwareMap, Constants.Hardware.FLYWHEEL, Constants.Shooter.FLYWHEEL_TICKS_PER_REVOLUTION, Constants.Shooter.MAX_HOOD_ANGLE);
+        flywheel = new MotorEx(hardwareMap, RobotConstants.Hardware.FLYWHEEL, RobotConstants.Shooter.FLYWHEEL_TICKS_PER_REVOLUTION, RobotConstants.Shooter.MAX_HOOD_ANGLE);
 
-        hoodSwaper = new ServoEx(hardwareMap, Constants.Hardware.HOOD_SWAPER, Constants.Shooter.MIN_HOOD_ANGLE, Constants.Shooter.MAX_HOOD_ANGLE);
+        hoodSwaper = new ServoEx(hardwareMap, RobotConstants.Hardware.HOOD_SWAPER, RobotConstants.Shooter.MIN_HOOD_ANGLE, RobotConstants.Shooter.MAX_HOOD_ANGLE);
 
         // Subsystems
         oi = new Oi(
@@ -67,16 +67,16 @@ public class ShooterTestTeleop extends CommandOpMode {
 
         shooterSub = new ShooterSubsystem(hardwareMap);
         register(shooterSub);
-        shooterSub.setDefaultCommand(new ShooterDefaultCommand(shooterSub, Constants.Shooter.HOOD_REST_POSITION));
+        shooterSub.setDefaultCommand(new ShooterDefaultCommand(shooterSub, RobotConstants.Shooter.HOOD_REST_POSITION));
     }
 
     @Override
     public void run() {
         super.run();
 
-        oi.revShooter().whileActiveContinuous(new RevToVelocityCommand(shooterSub, Constants.Control.TEST_TARGET));
+        oi.revShooter().whileActiveContinuous(new RevToVelocityCommand(shooterSub, RobotConstants.Control.TEST_TARGET));
         panelsTelemetry.addData("Actual RPM", shooterSub.getVelocity());
-        panelsTelemetry.addData("Test target RPM", Constants.Control.TEST_TARGET);
+        panelsTelemetry.addData("Test target RPM", RobotConstants.Control.TEST_TARGET);
         panelsTelemetry.update(telemetry);
     }
 
