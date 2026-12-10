@@ -8,7 +8,7 @@ import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
-import org.firstinspires.ftc.teamcode.Pandas.Constants;
+import org.firstinspires.ftc.teamcode.Pandas.RobotConstants;
 
 public class TurretSubsystemMotor extends SubsystemBase {
     MotorEx turret;
@@ -17,13 +17,13 @@ public class TurretSubsystemMotor extends SubsystemBase {
     LLResult result;
 
     public TurretSubsystemMotor(HardwareMap hwMap) {
-        turret = new MotorEx(hwMap, Constants.Hardware.TURRET);
-        turret.setInverted(Constants.Shooter.TURRET_REVERSED);
+        turret = new MotorEx(hwMap, RobotConstants.Hardware.TURRET);
+        turret.setInverted(RobotConstants.Shooter.TURRET_REVERSED);
 
-        turretPID = new PIDFController(new PIDFCoefficients(Constants.Shooter.TURRET_kP, Constants.Shooter.TURRET_kI, Constants.Shooter.TURRET_kD, Constants.Shooter.TURRET_kV));
-        turretPID.setTolerance(Constants.Shooter.TURRET_TOLERANCE);
+        turretPID = new PIDFController(new PIDFCoefficients(RobotConstants.Shooter.TURRET_kP, RobotConstants.Shooter.TURRET_kI, RobotConstants.Shooter.TURRET_kD, RobotConstants.Shooter.TURRET_kV));
+        turretPID.setTolerance(RobotConstants.Shooter.TURRET_TOLERANCE);
 
-        limeLight = hwMap.get(Limelight3A.class, Constants.Hardware.LIMELIGHT);
+        limeLight = hwMap.get(Limelight3A.class, RobotConstants.Hardware.LIMELIGHT);
         limeLight.setPollRateHz(100);
         limeLight.start();
         limeLight.pipelineSwitch(0);
@@ -42,7 +42,7 @@ public class TurretSubsystemMotor extends SubsystemBase {
      * @return if position is within safe range
      */
     public boolean checkInTurretRange(double position) {
-        return position >= Constants.Shooter.MIN_TURRET_POSITION && position <= Constants.Shooter.MAX_TURRET_POSITION;
+        return position >= RobotConstants.Shooter.MIN_TURRET_POSITION && position <= RobotConstants.Shooter.MAX_TURRET_POSITION;
     }
 
     public double getTx() {
@@ -70,7 +70,7 @@ public class TurretSubsystemMotor extends SubsystemBase {
     }
 
     public double calculatePID() {
-        return Constants.clamp(turretPID.calculate(result.getTx(), 0 ), 0, 1);
+        return RobotConstants.clamp(turretPID.calculate(result.getTx(), 0 ), 0, 1);
     }
 
     /**
@@ -79,7 +79,7 @@ public class TurretSubsystemMotor extends SubsystemBase {
     public void holdAimMotorEx() {
         if (result != null && result.isValid()) {
             //turret.set(calculatePID());
-            turret.set(Constants.clamp(result.getTx(), 0, 1));
+            turret.set(RobotConstants.clamp(result.getTx(), 0, 1));
         }
         else {
             turret.stopMotor();

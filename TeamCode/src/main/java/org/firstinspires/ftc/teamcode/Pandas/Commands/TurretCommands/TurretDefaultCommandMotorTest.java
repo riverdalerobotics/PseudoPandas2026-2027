@@ -4,9 +4,9 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.Pandas.Subsystems.TurretSubsystemMotor;
 
-public class TurretDefaultCommands extends CommandBase {
+public class TurretDefaultCommandMotorTest extends CommandBase {
     TurretSubsystemMotor turret;
-    public TurretDefaultCommands(TurretSubsystemMotor turret) {
+    public TurretDefaultCommandMotorTest(TurretSubsystemMotor turret) {
         this.turret = turret;
         addRequirements(turret);
     }

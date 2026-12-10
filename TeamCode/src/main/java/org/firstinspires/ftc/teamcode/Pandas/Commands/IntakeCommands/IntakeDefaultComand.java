@@ -20,7 +20,8 @@ public class IntakeDefaultComand extends CommandBase {
     @Override
     public void execute() {
         super.execute();
-
+        intake.setSpeedSet1(0);
+        intake.setSpeedSet2(0);
 
     }
 }

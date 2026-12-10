@@ -15,7 +15,7 @@ public class RevToVelocityCommand extends CommandBase {
     public RevToVelocityCommand(ShooterSubsystem shooter, double velocity) {
         this.shooter = shooter;
         targetVeolcity = velocity;
-        flywheelPID = new PIDFController(new PIDFCoefficients(RobotConstants.Control.kP, RobotConstants.Control.kI, RobotConstants.Control.kD, RobotConstants.Control.kV));
+        flywheelPID = shooter.getPidController();
         addRequirements(shooter);
     }
 
@@ -30,20 +30,18 @@ public class RevToVelocityCommand extends CommandBase {
     public void execute() {
         super.execute();
         //clamps calculated value between 0% and 100%
-        shooter.setSpeed(RobotConstants.clamp(flywheelPID.calculate(shooter.getVelocity(), targetVeolcity), 0, 1));
+        shooter.setSpeed(-RobotConstants.clamp(flywheelPID.calculate(shooter.getVelocity(), targetVeolcity), 0, 1));
     }
 
     @Override
     public void end(boolean interrupted) {
         super.end(interrupted);
-
     }
 
-    //Command must be canceled to finish, otherwise it will hold its velocity indefinitely
-    /*
+
     @Override
     public boolean isFinished() {
         return flywheelPID.atSetPoint();
     }
-     */
+
 }

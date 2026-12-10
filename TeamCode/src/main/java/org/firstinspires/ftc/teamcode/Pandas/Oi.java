@@ -12,6 +12,14 @@ public class Oi {
         this.operator = operator;
     }
 
+    public GamepadEx getDriver() {
+        return driver;
+    }
+
+    public GamepadEx getOperator() {
+        return operator;
+    }
+
     //driver
     public double[] driveValues() {
         return new double[] {driver.getLeftY(), driver.getLeftX(), driver.getRightX(), driver.getRightY()};

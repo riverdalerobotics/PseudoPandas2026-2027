@@ -30,8 +30,10 @@ public class IntakeSetPower extends CommandBase {
     @Override
     public void end(boolean interrupted) {
         super.end(interrupted);
-        intake.setSpeedSet1(0);
-        intake.setSpeedSet2(0);
     }
 
+    @Override
+    public boolean isFinished() {
+        return super.isFinished();
+    }
 }

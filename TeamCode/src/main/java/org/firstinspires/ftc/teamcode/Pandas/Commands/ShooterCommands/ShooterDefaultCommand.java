@@ -6,10 +6,14 @@ import org.firstinspires.ftc.teamcode.Pandas.Subsystems.ShooterSubsystem;
 
 public class ShooterDefaultCommand extends CommandBase {
     ShooterSubsystem shooter;
-    double servoAngle;
-    public ShooterDefaultCommand(ShooterSubsystem shooter, double servoDefaultAngle) {
+    double speedToHold;
+    public ShooterDefaultCommand(ShooterSubsystem shooter, double speedToHold) {
         this.shooter = shooter;
-        servoAngle = servoDefaultAngle;
+        addRequirements(shooter);
+    }
+    public ShooterDefaultCommand(ShooterSubsystem shooter) {
+        this.shooter = shooter;
+        speedToHold = 0;
         addRequirements(shooter);
     }
 
@@ -17,13 +21,11 @@ public class ShooterDefaultCommand extends CommandBase {
     public void initialize() {
         super.initialize();
         shooter.stopFlywheel();
-        shooter.setHoodPos(servoAngle);
     }
 
     @Override
     public void execute() {
         super.execute();
         shooter.stopFlywheel();
-      shooter.setHoodPos(servoAngle);
     }
 }
