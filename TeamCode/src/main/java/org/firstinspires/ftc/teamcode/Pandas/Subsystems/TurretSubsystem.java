@@ -14,6 +14,8 @@ public class TurretSubsystem extends SubsystemBase {
     LLResult result;
     LinkedList<Double> lastResults;
 
+
+
     public TurretSubsystem(HardwareMap hwMap) {
 //        turret = new CRServoEx(hwMap, RobotConstants.Hardware.TURRET);
 //        turret = new ServoEx(hwMap, RobotConstants.Hardware.TURRET, RobotConstants.Shooter.MIN_TURRET_POSITION, RobotConstants.Shooter.MAX_TURRET_POSITION);
@@ -42,8 +44,17 @@ public class TurretSubsystem extends SubsystemBase {
     }
 
     public void setAngle(double angle) {
-        //takes range and centers zero (TURRET_FORWARD_OFFSET
-        turret.set(angle + RobotConstants.Shooter.TURRET_FORWARD_OFFSET);
+        //takes range and centers zero (TURRET_FORWARD_OFFSET)
+
+        turret.set(RobotConstants.clamp(angle, -0.3, 0.3) + RobotConstants.Shooter.TURRET_FORWARD_OFFSET);
+    }
+
+    public void setPipeline(int pipeline) {
+        limeLight.pipelineSwitch(pipeline);
+    }
+
+    public int getPipeline() {
+        return result.getPipelineIndex();
     }
 
     public double getPos() {

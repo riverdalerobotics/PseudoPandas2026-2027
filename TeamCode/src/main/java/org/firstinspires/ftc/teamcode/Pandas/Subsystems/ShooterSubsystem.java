@@ -11,9 +11,11 @@ import org.firstinspires.ftc.teamcode.Pandas.RobotConstants;
 public class ShooterSubsystem extends SubsystemBase {
     MotorEx flywheel;
     PIDFController pidController;
+    double lastSetSpeed;
 //    ServoEx hoodSwaper;
 
     public ShooterSubsystem (HardwareMap hwMap) {
+        lastSetSpeed = 0;
         flywheel = new MotorEx(hwMap, RobotConstants.Hardware.FLYWHEEL);
         //hoodSwaper = new ServoEx(hwMap, RobotConstants.Hardware.HOOD_SWAPER, RobotConstants.Shooter.MIN_HOOD_ANGLE, RobotConstants.Shooter.MAX_HOOD_ANGLE);
         //flywheel
@@ -24,6 +26,7 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public ShooterSubsystem(HardwareMap hwMap, PIDFController pidController) {
+        lastSetSpeed = 0;
         flywheel = new MotorEx(hwMap, RobotConstants.Hardware.FLYWHEEL);
         //hoodSwaper = new ServoEx(hwMap, RobotConstants.Hardware.HOOD_SWAPER, RobotConstants.Shooter.MIN_HOOD_ANGLE, RobotConstants.Shooter.MAX_HOOD_ANGLE);
         //flywheel
@@ -49,14 +52,19 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public double getVelocity() {
-        return flywheel.getCorrectedVelocity();
+        return -flywheel.getCorrectedVelocity();
     }
 
     public void setSpeed(double speed) {
         flywheel.set(speed);
+        lastSetSpeed = speed;
     }
 
     public void stopFlywheel() {
         flywheel.stopMotor();
+    }
+
+    public double getLastSetSpeed() {
+        return lastSetSpeed;
     }
 }

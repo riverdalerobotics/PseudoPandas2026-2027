@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Pandas.Teleops;
+package org.firstinspires.ftc.teamcode.Pandas.OpModes.Teleops;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
@@ -19,7 +19,7 @@ public class ChassisTestTeleop extends CommandOpMode {
         oi = new Oi(new GamepadEx(gamepad1), new GamepadEx(gamepad2));
         chassis = new ChassisSubsystem(hardwareMap);
         register(chassis);
-        chassis.setDefaultCommand(new ChassisDefaultCommand(chassis, oi));
+        chassis.setDefaultCommand(new ChassisDefaultCommand(chassis, oi.getDriver()));
     }
 
     @Override

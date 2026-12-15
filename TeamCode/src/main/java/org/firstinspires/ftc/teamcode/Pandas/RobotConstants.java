@@ -77,10 +77,10 @@ public class RobotConstants {
         public static final double SHOOT_VELOCITY = 1000; //Tuned PID technically makes this 1800 but 1800 works really well so keep this for now
         public static final double DISTANCE_TO_SPEED = 0;//target distance to required rpm conversion factor
         public static final double FLYWHEEL_VELOCITY_TOLERANCE = 10;//in rpm
-        public static volatile double FLYWHEEL_kP = 0.0007;
+        public static volatile double FLYWHEEL_kP = 0.0006;
         public static volatile double FLYWHEEL_kI = 0;
         public static volatile double FLYWHEEL_kD = 0;
-        public static volatile double FLYWHEEL_kV = 0.0005;
+        public static volatile double FLYWHEEL_kV = 0.001;
         public static final PIDFCoefficients FLYWHEEL_COEFFICIENTS= new PIDFCoefficients(FLYWHEEL_kP, FLYWHEEL_kI, FLYWHEEL_kD, FLYWHEEL_kV);
         //hood currently unused
         public static final double MIN_HOOD_ANGLE = 0;
@@ -91,9 +91,12 @@ public class RobotConstants {
         //flywheel specifications
         public static final double FLYWHEEL_GEAR_RATIO = 1;
         public static final double FLYWHEEL_TICKS_PER_REVOLUTION = Hardware.MOTOR_TICKS_PER_REVOLUTION * FLYWHEEL_GEAR_RATIO;
-        public static final boolean FLYWHEEL_REVERSED = true;
+        public static final boolean FLYWHEEL_REVERSED = false;
         public static final Motor.ZeroPowerBehavior DEFAULT_BEHAVIOR = Motor.ZeroPowerBehavior.FLOAT;
         //turret
+        public static final int[] BLUE_GARDEN_SIDE_HIVE_PIPELINE = {2, 0};  //blue first index
+        public static final int[] BLUE_PARK_SIDE_HIVE_PIPELINE = {3, 1};    //blue first index
+
         /**
          * Number of previous tx measurements used to get a smoother reading.
          * This should be as low as possible since delay causes massive overshoot
@@ -104,16 +107,16 @@ public class RobotConstants {
          * Decimal value of a full rotation. (i.e. 0.2 = 1/5 of a rotation)
          */
         public static volatile double TURRET_RANGE_IN_ROTATIONS = (double)(100 * 2)/360;  //100 degrees in both directions converted to degrees
-        public static volatile double TURRET_GEAR_RATIO = 100./(32 * 5);
+        public static volatile double TURRET_GEAR_RATIO = 100./(32);
         public static volatile double TURRET_SERVO_RANGE = TURRET_RANGE_IN_ROTATIONS * TURRET_GEAR_RATIO;   //maximum degrees available in degrees
         public static volatile double TURRET_FORWARD_OFFSET = TURRET_SERVO_RANGE /2 - 0;   //forward position from 0 pos in degrees
         public static volatile double TURRET_START_OFFSET = TURRET_FORWARD_OFFSET;  //initialize posiiton from 0 pos in degrees
         public static volatile double MAX_TURRET_POSITION = (TURRET_RANGE_IN_ROTATIONS * 360)/2; //in degrees
         public static volatile double MIN_TURRET_POSITION = -MAX_TURRET_POSITION; //in degrees
-        public static volatile double TURRET_TOLERANCE = 10;
-        public static volatile double TURRET_kP = 0.14;
+        public static volatile double TURRET_TOLERANCE = 20;
+        public static volatile double TURRET_kP = 0.0002;
         public static volatile double TURRET_kI = 0;
-        public static volatile double TURRET_kD = 0.05;
+        public static volatile double TURRET_kD = 0;
         public static volatile double TURRET_kV = 0;
         public static final PIDFCoefficients TURRET_COEFFICIENTS = new PIDFCoefficients(TURRET_kP, TURRET_kI, TURRET_kD, TURRET_kV);
     }
@@ -159,6 +162,14 @@ public class RobotConstants {
     public enum TurretModes {
         APRIL_TAG_AIM,
         MANUAL
+    }
+
+    public static int getBlueIndex() {
+        return 0;
+    }
+
+    public static int getRedIndex() {
+        return 1;
     }
 
     /*

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Pandas.Teleops;
+package org.firstinspires.ftc.teamcode.Pandas.OpModes.Teleops;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;

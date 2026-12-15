@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Pandas.Teleops;
+package org.firstinspires.ftc.teamcode.Pandas.OpModes.Teleops;
 
 import com.bylazar.configurables.GlobalConfigurables;
 import com.bylazar.configurables.Plugin;
@@ -10,34 +10,39 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.button.Button;
+import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
-import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
+import org.firstinspires.ftc.teamcode.Pandas.Commands.IntakeCommands.IntakeDefaultComand;
+import org.firstinspires.ftc.teamcode.Pandas.Commands.IntakeCommands.IntakeSetPower;
 import org.firstinspires.ftc.teamcode.Pandas.Commands.ShooterCommands.RevToVelocityCommand;
 import org.firstinspires.ftc.teamcode.Pandas.Commands.ShooterCommands.ShooterDefaultCommand;
+import org.firstinspires.ftc.teamcode.Pandas.Commands.TurretCommands.TurretHoldPosDefaultCommnad;
+import org.firstinspires.ftc.teamcode.Pandas.Commands.TurretCommands.TurretHoldSpecifiedPosDefaultComand;
 import org.firstinspires.ftc.teamcode.Pandas.RobotConstants;
 import org.firstinspires.ftc.teamcode.Pandas.Oi;
+import org.firstinspires.ftc.teamcode.Pandas.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Pandas.Subsystems.ShooterSubsystem;
+import org.firstinspires.ftc.teamcode.Pandas.Subsystems.TurretSubsystem;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
+
 @Configurable
 @TeleOp(group = "tests", name = "pandasShooterTest")
 public class ShooterTestTeleop extends CommandOpMode {
-
-    MotorEx flywheel;
-    ServoEx hoodSwaper;
-
     Oi oi;
     ShooterSubsystem shooterSub;
+    TurretSubsystem turretSub;
+    IntakeSubsystem intakeSub;
 
     TelemetryManager panelsTelemetry;
+    GamepadEx driver, operator;
 
-    public static volatile double panelsProbe = 15;
-
-    int count = 0;
+    Button aim, rev, in1, in2, out1, out2;
 
     @Override
     public void initialize() {
@@ -55,28 +60,46 @@ public class ShooterTestTeleop extends CommandOpMode {
                 "configurables",
                 Plugin.INSTANCE.getAllFieldsMap());
 
-//      Hardware
-        flywheel = new MotorEx(hardwareMap, RobotConstants.Hardware.FLYWHEEL, RobotConstants.Shooter.FLYWHEEL_TICKS_PER_REVOLUTION, RobotConstants.Shooter.MAX_HOOD_ANGLE);
-
-        hoodSwaper = new ServoEx(hardwareMap, RobotConstants.Hardware.HOOD_SWAPER, RobotConstants.Shooter.MIN_HOOD_ANGLE, RobotConstants.Shooter.MAX_HOOD_ANGLE);
-
         // Subsystems
-        oi = new Oi(
-                new GamepadEx(gamepad1),
-                new GamepadEx(gamepad2));
+        driver = new GamepadEx(gamepad1);
+        operator = new GamepadEx(gamepad2);
 
+        aim = new GamepadButton(operator, GamepadKeys.Button.LEFT_BUMPER);
+        rev = new GamepadButton(operator, GamepadKeys.Button. B);
+        in1 = new GamepadButton(operator, GamepadKeys.Button.DPAD_DOWN);
+        in2 = new GamepadButton(operator, GamepadKeys.Button.X);
+        out1 = new GamepadButton(operator, GamepadKeys.Button.DPAD_UP);
+        out2 = new GamepadButton(operator, GamepadKeys.Button.Y);
         shooterSub = new ShooterSubsystem(hardwareMap);
+        turretSub = new TurretSubsystem(hardwareMap);
+        intakeSub = new IntakeSubsystem(hardwareMap);
         register(shooterSub);
-        shooterSub.setDefaultCommand(new ShooterDefaultCommand(shooterSub, RobotConstants.Shooter.HOOD_REST_POSITION));
+        register(turretSub);
+        register(intakeSub);
+        shooterSub.setDefaultCommand(new ShooterDefaultCommand(shooterSub));
+        turretSub.setDefaultCommand(new TurretHoldSpecifiedPosDefaultComand(turretSub));
+        intakeSub.setDefaultCommand(new IntakeDefaultComand(intakeSub));
+
+
+
+        rev.whileHeld(new RevToVelocityCommand(shooterSub, RobotConstants.Control.TEST_TARGET));
+        in1.whileHeld(new IntakeSetPower(intakeSub, 1, 0));
+        in2.whileHeld(new IntakeSetPower(intakeSub,  0, 1));
+        out1.whileHeld(new IntakeSetPower(intakeSub, -1, 0));
+        out2.whileHeld(new IntakeSetPower(intakeSub, 0, -1));
     }
 
     @Override
     public void run() {
         super.run();
 
-        oi.revShooter().whileActiveContinuous(new RevToVelocityCommand(shooterSub, RobotConstants.Control.TEST_TARGET));
-        panelsTelemetry.addData("Actual RPM", shooterSub.getVelocity());
-        panelsTelemetry.addData("Test target RPM", RobotConstants.Control.TEST_TARGET);
+        panelsTelemetry.addData("Target angle: ", RobotConstants.Control.SERVO_TARGET_ANGLE);
+        panelsTelemetry.addData("Actual RPM ", shooterSub.getVelocity());
+        panelsTelemetry.addData("Test target RPM ", RobotConstants.Control.TEST_TARGET);
+
+        panelsTelemetry.addData("tx: ", turretSub.getTx());
+        panelsTelemetry.addData("target: ", turretSub.getTarget());
+        panelsTelemetry.addData("turret pos: ", turretSub.getPos());
         panelsTelemetry.update(telemetry);
     }
 

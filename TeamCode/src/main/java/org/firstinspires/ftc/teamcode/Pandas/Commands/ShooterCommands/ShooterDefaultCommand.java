@@ -26,6 +26,6 @@ public class ShooterDefaultCommand extends CommandBase {
     @Override
     public void execute() {
         super.execute();
-        shooter.stopFlywheel();
+        shooter.setSpeed(speedToHold);
     }
 }

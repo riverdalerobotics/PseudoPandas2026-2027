@@ -21,6 +21,6 @@ public class ChassisResetOtosCommand extends CommandBase {
 
     @Override
     public boolean isFinished() {
-        return super.isFinished();
+        return true;
     }
 }

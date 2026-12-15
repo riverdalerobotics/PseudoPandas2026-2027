@@ -44,8 +44,8 @@ public class Constants {
 
     public static OTOSConfig otosConfig = new OTOSConfig(c -> {
         c.name.set(RobotConstants.Hardware.OTOS_SENSOR);
-        c.angularScalar.set(1.);
-        c.linearScalar.set(1.);
+        c.angularScalar.set(0.5);
+        c.linearScalar.set(0.5);
         c.offset.set(new Pose(0, 0, 180)); //get this later (this is a temporary placeholder
         c.linearUnit.set(DistanceUnit.INCH);
 

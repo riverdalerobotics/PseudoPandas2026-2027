@@ -30,7 +30,7 @@ public class RevToVelocityCommand extends CommandBase {
     public void execute() {
         super.execute();
         //clamps calculated value between 0% and 100%
-        shooter.setSpeed(-RobotConstants.clamp(flywheelPID.calculate(shooter.getVelocity(), targetVeolcity), 0, 1));
+        shooter.setSpeed(RobotConstants.clamp(flywheelPID.calculate(shooter.getVelocity(), targetVeolcity), 0, 1));
     }
 
     @Override

@@ -33,6 +33,6 @@ public class TurretLimelightAimCommand extends CommandBase {
 
     @Override
     public boolean isFinished() {
-        return turretSub.getTarget() < RobotConstants.Shooter.TURRET_TOLERANCE;
+        return true;
     }
 }

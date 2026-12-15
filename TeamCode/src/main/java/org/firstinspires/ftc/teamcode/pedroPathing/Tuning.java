@@ -8,6 +8,7 @@ import com.pedropathing.tuning.autotune.Tuner;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.procedures.ForesightTuner;
 import org.firstinspires.ftc.teamcode.pedroPathing.procedures.MecanumTuner;
+import org.firstinspires.ftc.teamcode.pedroPathing.procedures.OTOSTuner;
 import org.firstinspires.ftc.teamcode.pedroPathing.procedures.PinpointTuner;
 import org.firstinspires.ftc.teamcode.pedroPathing.procedures.Tests;
 
@@ -29,8 +30,8 @@ public class Tuning {
     }
 
     @Tuner
-    public static Procedure pinpointTuner() {
-        return new PinpointTuner();
+    public static Procedure otosTuner() {
+        return new OTOSTuner();
     }
 
     @Tuner
